@@ -1,0 +1,81 @@
+# Busy day with crowd-aware routing.
+name: busy_day_crowd_aware
+
+data:
+  processed: data/processed          # nodes.csv, edges.csv (src/prepare_data.py)
+  pois: data/raw/pois.csv            # tourist attractions
+
+sim:
+  start: "10:00"
+  end: "12:00"
+  seed: 1                            # fixed seed -> results can be reproduced
+  metrics_every_s: 60
+  trajectory_every_s: 0              # > 0 writes trajectories.csv (large!)
+
+crowd:                               # our ORCA engine
+  dt: 0.25                           # time step [s]
+  neighbor_dist: 3.0                 # [m]
+  max_neighbors: 10
+  time_horizon: 2.0                  # [s]
+  time_horizon_obst: 1.0             # [s]
+
+agents:
+  tourists_per_min: 60
+  locals_per_min: 30
+  wishes: [2, 4]                     # attractions per tourist (min, max)
+  tourist_speed: 1.10                # preferred walking speed [m/s], mean
+  local_speed: 1.35
+  speed_sd: 0.20
+  radius: 0.25                       # body radius [m]
+  visit_stretch: 0.35                # visit duration *= 1 + 0.35 * (inside/capacity)^2
+  arrive_radius: 2.0                 # [m] a route node counts as reached within this distance
+  max_trip_km: 4.0                   # tourists only pick attractions within this walking distance
+
+routing:
+  mode: crowd_aware                  # shortest | crowd_aware
+  update_every_s: 60                 # crowd_aware: recompute routes this often
+  free_speed: 1.3                    # [m/s] used for edge travel times
+  density_every_s: 10                # street densities are measured this often
+  crowd_penalty: 0.0                 # crowd_aware: cost *= 1 + crowd_penalty * density (0 = travel time only)
+  density_smoothing: 0.5             # exponential smoothing of street densities
+
+entries:                             # where agents appear and where they leave (transit stops, hotels)
+  - name: Studentski trg
+    lat: 44.8195
+    lon: 20.4575
+    weight: 2
+  - name: Zeleni venac
+    lat: 44.8131
+    lon: 20.4573
+    weight: 2
+  - name: Trg republike
+    lat: 44.8162
+    lon: 20.4598
+    weight: 2
+  - name: Slavija
+    lat: 44.8029
+    lon: 20.4664
+    weight: 1.5
+  - name: Hotels Savamala
+    lat: 44.8120
+    lon: 20.4530
+    weight: 1
+  - name: Hotels Dorcol
+    lat: 44.8205
+    lon: 20.4630
+    weight: 1
+  - name: Zemun center
+    lat: 44.8432
+    lon: 20.4108
+    weight: 1
+  - name: Hotels New Belgrade
+    lat: 44.8100
+    lon: 20.4200
+    weight: 1
+  - name: Belgrade Waterfront
+    lat: 44.8070
+    lon: 20.4495
+    weight: 1
+
+output:
+  dir: results/outputs/busy_day_crowd_aware

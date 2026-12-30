@@ -1,0 +1,70 @@
+name: popularity_train
+# Duža tura za optimizaciju redosleda (vidi docs/OPTIMIZACIJA.md).
+# Bazni redosled prati popularnost iz kataloga u src/prepare_data.py (Kalemegdan,
+# Muzej Nikole Tesle, Skadarlija, Tašmajdan), a ne položaj na mapi. Slavija nema
+# ocenu popularnosti, pa je poslednja.
+# Od central_train se razlikuju tura, trajanje i broj učesnika. Dolasci u minuti
+# su isti, a učesnika ima dovoljno da pristižu tokom cele ture.
+data:
+  belgrade: data/belgrade
+  attractions: data/belgrade/attractions_tourist.csv
+simulation:
+  duration_seconds: 10800
+  time_step_seconds: 0.25
+  seed: 1001
+population:
+  mode: dynamic
+  traffic_demand: custom
+  demand_multiplier: 1.0
+  cars: 1400
+  bicycles: 350
+  pedestrians: 20500
+  tourists: 60
+  # background pedestrians enter at ~2/s, tourists over the first 10 minutes
+  arrival_rates_per_minute: {cars: 7.5, bicycles: 1.9, pedestrians: 112.5, tourists: 6}
+tourist_itinerary:
+  start: Republic Square
+  attractions: [Kalemegdan, Nikola Tesla Museum, Skadarlija, Tašmajdan, Slavija]
+  end: Saint Sava Temple
+  mode: walking
+  preference: shortest_distance
+  order: predefined
+  visit_duration_seconds: 60
+  congestion_metrics: ""
+  congestion_input_policy: historical
+pedestrian_flow:
+  enabled: true
+  model: weidmann
+  gamma: 1.913
+  jam_density_per_m2: 5.4
+  minimum_speed_factor: 0.05
+  minimum_area_length_m: 5
+  default_width_m: 3.0
+  # Knez Mihailova and similar pedestrian zones are wider than the default 8 m
+  width_m: {pedestrian: 10.0}
+metrics:
+  snapshot_interval_seconds: 60
+traffic_lights:
+  north_south_green_seconds: 25
+  clearance_after_ns_seconds: 3
+  east_west_green_seconds: 25
+  clearance_after_ew_seconds: 3
+  pedestrian_green_seconds: 13
+  final_clearance_seconds: 6
+  stagger_by_node: true
+belgrade:
+  route_templates_per_mode: 400
+  csv_stride: 8
+  center_lat: 44.8082337
+  center_lon: 20.4638175
+  center_radius_m: 2000
+  pedestrians_ignore_oneway: true
+  background_routes_in_main_component: true
+  closed_edges: []
+output:
+  trajectories: results/outputs/hpc/popularity_train/trajectories.csv
+  edge_metrics: results/outputs/hpc/popularity_train/edge_metrics.csv
+  population_metrics: results/outputs/hpc/popularity_train/population_metrics.csv
+  tourist_metrics: results/outputs/hpc/popularity_train/tourist_metrics.csv
+  congestion_snapshots: results/outputs/hpc/popularity_train/congestion_snapshots.csv
+  run_summary: results/outputs/hpc/popularity_train/run_summary.json

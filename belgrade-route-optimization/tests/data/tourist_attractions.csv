@@ -1,0 +1,4 @@
+id,name,lat,lon,visit_seconds
+start,Test Start,44.8000,20.4500,0
+first,Test First,44.8010,20.4500,0
+second,Test Second,44.8010,20.4510,0

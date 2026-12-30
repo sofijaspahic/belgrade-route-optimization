@@ -1,0 +1,9 @@
+{
+  "mode": "standard",
+  "threads": 22,
+  "jobs": 108,
+  "actual_calls": 40705,
+  "max_calls": 54976,
+  "incomplete": 0,
+  "independent_streams": 228
+}

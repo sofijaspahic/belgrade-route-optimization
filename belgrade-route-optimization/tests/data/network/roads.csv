@@ -1,0 +1,7 @@
+id,osm_way,u,v,length_m,lanes,speed_mps,oneway,modes,highway,name
+0,2000,0,1,80,2,10,1,1,primary,Car direct A
+1,2001,1,3,110,2,10,1,1,primary,Car direct B
+2,2002,0,2,115,1,4,1,6,cycleway,Shared path
+3,2003,2,3,80,1,5,1,7,residential,Common finish
+4,2004,0,4,100,1,8,1,1,residential,Car detour A
+5,2005,4,3,180,1,8,1,1,residential,Car detour B

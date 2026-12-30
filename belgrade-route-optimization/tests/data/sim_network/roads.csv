@@ -1,0 +1,5 @@
+id,osm_way,u,v,length_m,lanes,speed_mps,oneway,modes,highway,name
+0,3000,0,1,950,2,12,0,7,primary,South
+1,3001,1,2,1340,2,12,0,7,primary,East
+2,3002,2,3,950,2,12,0,7,primary,North
+3,3003,3,0,1340,2,12,0,7,primary,West

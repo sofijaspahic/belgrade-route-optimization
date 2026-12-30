@@ -1,0 +1,19 @@
+# Performance: milliseconds per time step vs. number of agents and OpenMP threads.
+name: bench
+
+crowd:
+  dt: 0.25
+  neighbor_dist: 3.0
+  max_neighbors: 10
+  time_horizon: 2.0
+  time_horizon_obst: 1.0
+
+bench:
+  agents: [1000, 4000, 16000, 64000]
+  threads: [1, 2, 4, 8]
+  density: 0.5               # agents per m^2 in the test square
+  steps: 100
+  brute_force_up_to: 4000    # O(n^2) neighbor search only for small n
+
+output:
+  dir: results/outputs/bench

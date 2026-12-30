@@ -1,0 +1,29 @@
+Build environment
+-----------------
+Compiler: MSVC 19.51.36260.0 (x64 Release)
+CMake: 4.4.4
+RVO2: 2.0.3
+OpenMP: enabled and detected (OpenMP 2.0)
+
+CTest
+-----
+mixed_traffic_safety: PASSED
+turning_vehicle_conflicts: PASSED
+vulnerable_user_rules: PASSED
+real_map_data: PASSED
+exclusive_signal_phases: PASSED
+all_participants_complete: PASSED
+Result: 6/6 passed
+
+Default scenario seed sweep
+---------------------------
+Command: smart_belgrade.exe 48 20 5000 42
+Automatic completion: step 1569 / 5000, simulated time 235.35 s.
+Completed: 20/20 cars and 48/48 pedestrians/bicycles.
+Violations: 0 red-light, 0 forbidden-area, 0 vulnerable-user overlaps,
+0 car overlaps, 0 mixed overlaps.
+
+Python/map verification
+-----------------------
+Python 3.13.17, matplotlib 3.10.8 and Pillow 12.1.1 successfully generated an
+animated GIF over the real Palata nauke OpenStreetMap extract.

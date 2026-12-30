@@ -1,0 +1,36 @@
+name: belgrade_full
+
+data:
+  belgrade: data/belgrade
+  attractions: data/belgrade/attractions_tourist.csv
+
+tourist_itinerary:
+  start: Kalemegdan
+  attractions: [Republic Square, Skadarlija, Tašmajdan, Nikola Tesla Museum]
+  end: Saint Sava Temple
+  mode: walking
+  preference: shortest_distance
+  order: predefined
+  visit_duration_seconds: 15
+  congestion_metrics: ""
+
+metrics:
+  snapshot_interval_seconds: 60
+
+belgrade:
+  cars: 500
+  bicycles: 100
+  pedestrians: 500
+  tourists: 40
+  route_templates_per_mode: 96
+  steps: 2400
+  time_step_seconds: 0.25
+  csv_stride: 4
+  seed: 42
+
+output:
+  trajectories: results/outputs/belgrade_full/trajectories.csv
+  edge_metrics: results/outputs/belgrade_full/edge_metrics.csv
+  population_metrics: results/outputs/belgrade_full/population_metrics.csv
+  tourist_metrics: results/outputs/belgrade_full/tourist_metrics.csv
+  congestion_snapshots: results/outputs/belgrade_full/congestion_snapshots.csv

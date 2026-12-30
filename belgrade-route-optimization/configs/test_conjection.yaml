@@ -1,0 +1,91 @@
+name: test_conjection
+data:
+  belgrade: data/belgrade
+  attractions: data/belgrade/attractions_tourist.csv
+
+simulation:
+  duration_seconds: 4000
+  time_step_seconds: 0.25
+  seed: 20261130
+
+population:
+  mode: initial
+  traffic_demand: low
+  demand_multiplier: 1.0
+  cars: 80
+  bicycles: 30
+  pedestrians: 120
+  tourists: 20
+  arrival_rates_per_minute:
+    cars: 8
+    bicycles: 3
+    pedestrians: 15
+    tourists: 2
+  speed_mps:
+    cars:
+      mean: 11.0
+      stddev: 1.0
+      min: 6.0
+      max: 14.0
+    bicycles:
+      mean: 4.5
+      stddev: 0.5
+      min: 2.0
+      max: 7.0
+    pedestrians:
+      mean: 1.35
+      stddev: 0.15
+      min: 0.7
+      max: 2.0
+    tourists:
+      mean: 1.15
+      stddev: 0.12
+      min: 0.6
+      max: 1.8
+  spawn_nodes:
+    cars: []
+    bicycles: []
+    pedestrians: []
+    tourists: []
+  destination_nodes:
+    cars: []
+    bicycles: []
+    pedestrians: []
+    tourists: []
+
+tourist_itinerary:
+  start: "Republic Square"
+  attractions: ["Skadarlija", "Tašmajdan", "Nikola Tesla Museum"]
+  end: "Saint Sava Temple"
+  mode: walking
+  preference: shortest_distance
+  order: predefined
+  visit_duration_seconds: 15
+  congestion_metrics: "results/outputs/test_baseline/congestion_snapshots.csv"
+
+metrics:
+  snapshot_interval_seconds: 60
+
+traffic_lights:
+  north_south_green_seconds: 25
+  clearance_after_ns_seconds: 3
+  east_west_green_seconds: 25
+  clearance_after_ew_seconds: 3
+  pedestrian_green_seconds: 13
+  final_clearance_seconds: 6
+  stagger_by_node: true
+
+belgrade:
+  route_templates_per_mode: 24
+  csv_stride: 2
+  center_lat: 44.8082337
+  center_lon: 20.4638175
+  center_radius_m: 3000
+  closed_edges: []
+
+output:
+  trajectories: results/outputs/test_conjection/trajectories.csv
+  edge_metrics: results/outputs/test_conjection/edge_metrics.csv
+  population_metrics: results/outputs/test_conjection/population_metrics.csv
+  tourist_metrics: results/outputs/test_conjection/tourist_metrics.csv
+  congestion_snapshots: results/outputs/test_conjection/congestion_snapshots.csv

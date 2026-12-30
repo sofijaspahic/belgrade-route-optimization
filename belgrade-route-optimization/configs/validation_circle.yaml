@@ -1,0 +1,23 @@
+# Validation 1: the classic RVO2 "Circle" example, run with our ORCA and with RVO2.
+name: validation_circle
+scenario: circle
+
+crowd:                     # same parameters as RVO2's examples/Circle.cc
+  dt: 0.25
+  neighbor_dist: 15.0
+  max_neighbors: 10
+  time_horizon: 10.0
+  time_horizon_obst: 10.0
+
+circle:
+  agents: 250
+  circle_radius: 200.0
+  agent_radius: 1.5
+  max_speed: 2.0
+  goal_tolerance: 1.5
+  max_time: 2000
+  jitter_m: 0.1            # random start offset per agent (breaks the perfect symmetry)
+  repeats: 10
+
+output:
+  dir: results/outputs/validation

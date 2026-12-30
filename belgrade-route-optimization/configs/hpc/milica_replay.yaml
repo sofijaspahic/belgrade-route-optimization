@@ -1,0 +1,48 @@
+name: milica_replay
+data:
+  belgrade: data/belgrade
+  attractions: data/belgrade/attractions_tourist.csv
+
+simulation:
+  duration_seconds: 5400
+  time_step_seconds: 0.25
+  seed: 20261201
+
+population:
+  mode: initial
+  traffic_demand: low
+  cars: 10
+  bicycles: 5
+  pedestrians: 20
+  tourists: 3
+  speed_mps:
+    tourists: {mean: 1.15, stddev: 0.092, min: 0.6, max: 1.8}
+
+tourist_itinerary:
+  start: Republic Square
+  attractions: [Skadarlija, Tašmajdan, Nikola Tesla Museum]
+  end: Slavija
+  mode: walking
+  preference: shortest_distance
+  order: predefined
+  visit_duration_seconds: 60
+  congestion_metrics: ""
+
+metrics:
+  snapshot_interval_seconds: 30
+
+belgrade:
+  route_templates_per_mode: 12
+  csv_stride: 4
+  center_lat: 44.8082337
+  center_lon: 20.4638175
+  center_radius_m: 4000
+  closed_edges: []
+
+output:
+  replay: results/outputs/milica_replay/trace_20261201.csv
+  trajectories: results/outputs/milica_replay/trajectories.csv
+  edge_metrics: results/outputs/milica_replay/edge_metrics.csv
+  population_metrics: results/outputs/milica_replay/population_metrics.csv
+  tourist_metrics: results/outputs/milica_replay/tourist_metrics.csv
+  congestion_snapshots: results/outputs/milica_replay/congestion_snapshots.csv

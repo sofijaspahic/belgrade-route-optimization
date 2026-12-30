@@ -1,0 +1,51 @@
+# Merenje ubrzanja. 280 je deljivo svakim brojem niti, pa sve niti dobijaju isti broj scenarija.
+# Sinteticka potraznja; ulazi generatora i seedovi simulatora su nezavisni.
+name: hpc_proba
+data:
+  belgrade: data/belgrade
+  attractions: data/belgrade/attractions_tourist.csv
+simulation:
+  duration_seconds: 5400
+  time_step_seconds: 0.25
+  seed: 1001
+population:
+  mode: dynamic
+  cars: 18
+  bicycles: 8
+  pedestrians: 160
+  tourists: 6
+  speed_mps:
+    tourists: {mean: 1.15, stddev: 0.092, min: 0.6, max: 1.8}
+  arrival_rates_per_minute: {cars: 0.3, bicycles: 0.15, pedestrians: 2.5, tourists: 2}
+tourist_itinerary:
+  start: Republic Square
+  attractions: [Skadarlija, Tašmajdan, Nikola Tesla Museum]
+  end: Slavija
+  mode: walking
+  preference: shortest_distance
+  order: predefined
+  visit_duration_seconds: 60
+belgrade:
+  center_lat: 44.8082337
+  center_lon: 20.4638175
+  center_radius_m: 2000
+  route_templates_per_mode: 24
+metrics:
+  snapshot_interval_seconds: 120
+monte_carlo:
+  input_seed: 12345
+  scenarios: 8
+  evaluation_input_seed: 54321
+  evaluation_seed: 2001
+  evaluation_scenarios: 4
+  threads: [1, 2, 4, 8]
+  repetitions: 1
+  # true upisuje congestion_snapshots.csv za svaki scenario (oko 14 MB po scenariju)
+  save_snapshots: false
+  lambda: 1
+  deadline_s: 3000
+# Polja za tools/optimization_campaign.py i optimize_route.
+scenario: configs/hpc/hpc_proba.yaml
+matrices: results/outputs/hpc_proba/train/matrices
+output: results/outputs/hpc_proba
+lambdas: [0, 0.5, 1, 2]

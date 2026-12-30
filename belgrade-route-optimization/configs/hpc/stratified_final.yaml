@@ -1,0 +1,45 @@
+# Ista kratka tura za sve tri metode. T je kretanje sa cekanjem bez poseta.
+# Sinteticka potraznja; ulazi generatora i seedovi simulatora su nezavisni.
+name: stratified_final
+data:
+  belgrade: data/belgrade
+  attractions: data/belgrade/attractions_tourist.csv
+simulation:
+  duration_seconds: 7200
+  time_step_seconds: 0.5
+  seed: 1001
+population:
+  mode: dynamic
+  cars: 96
+  bicycles: 24
+  pedestrians: 480
+  tourists: 6
+  speed_mps:
+    tourists: {mean: 1.15, stddev: 0.092, min: 0.6, max: 1.8}
+  arrival_rates_per_minute: {cars: 0.45, bicycles: 0.12, pedestrians: 2.5, tourists: 2}
+tourist_itinerary:
+  start: Republic Square
+  attractions: [Skadarlija, Tašmajdan, Nikola Tesla Museum]
+  end: Slavija
+  mode: walking
+  preference: shortest_distance
+  order: predefined
+  visit_duration_seconds: 60
+belgrade:
+  center_lat: 44.8082337
+  center_lon: 20.4638175
+  center_radius_m: 2000
+  route_templates_per_mode: 24
+metrics:
+  snapshot_interval_seconds: 120
+monte_carlo:
+  criterion: cvar95
+  lambda: 1
+  deadline_s: 3000
+comparison:
+  master_seed: 2713
+  threads: auto
+  replications: 5
+  sample_sizes: [20, 50, 100, 200, 280]
+  boundaries: [0, 0.25, 0.75, 1]
+  probabilities: [0.25, 0.5, 0.25]

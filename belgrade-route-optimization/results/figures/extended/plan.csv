@@ -1,0 +1,10 @@
+id,max_calls,design
+A,10080,"strong {'28': [1, 2, 4, 8, 12, 16, 20, 22], '112': [1, 2, 4, 8, 12, 16, 20, 22], '280': [1, 2, 4, 8, 12, 16, 20, 22]} x 3"
+C,420,"baseline p=1,p* + io,storage,static; reuse A"
+D,16800,"MC + E [20, 50, 100, 200, 280] x 20"
+G,50400,"adaptive profiles [[20, 30], [20, 60], [20, 20], [40, 30], [40, 60], [40, 20]] x 5"
+H,280,"train + H/I, 3 and 5 stops, SD/CVaR95, 4 lambdas"
+J,280,independent validation of frozen routes
+K,7000,five fixed controls at the realized adaptive budget
+B,636,weak 4 per thread
+F,2000,independent fixed-tour reference

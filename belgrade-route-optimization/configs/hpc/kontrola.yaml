@@ -1,0 +1,36 @@
+# Glavni ogled. Pocetni redosled prati popularnost znamenitosti (popularity_train.yaml).
+# Sinteticka potraznja; ulazi generatora i seedovi simulatora su nezavisni.
+name: ogled_ture
+data:
+  belgrade: data/belgrade
+  attractions: data/belgrade/attractions_tourist.csv
+simulation:
+  duration_seconds: 10800
+  time_step_seconds: 0.25
+  seed: 1001
+population:
+  mode: dynamic
+  cars: 360
+  bicycles: 90
+  pedestrians: 2050
+  tourists: 6
+  speed_mps:
+    tourists: {mean: 1.15, stddev: 0.092, min: 0.6, max: 1.8}
+  arrival_rates_per_minute: {cars: 1.9, bicycles: 0.5, pedestrians: 11.25, tourists: 2}
+tourist_itinerary:
+  start: Republic Square
+  attractions: [Kalemegdan, Nikola Tesla Museum, Skadarlija, Tašmajdan, Slavija]
+  end: Saint Sava Temple
+  mode: walking
+  preference: shortest_distance
+  order: predefined
+  visit_duration_seconds: 60
+belgrade:
+  center_lat: 44.8082337
+  center_lon: 20.4638175
+  center_radius_m: 2000
+  route_templates_per_mode: 24
+metrics:
+  snapshot_interval_seconds: 120
+output:
+  matrix: results/outputs/kontrola/matrica.csv

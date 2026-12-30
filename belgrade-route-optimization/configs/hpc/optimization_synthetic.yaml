@@ -1,0 +1,12 @@
+# Poređenje algoritama na veštačkim matricama (mapa nije potrebna).
+# Egzaktna metoda je referenca do exact_max_stops međulokacija.
+name: optimization_synthetic
+seed: 20261223
+lambdas: [0, 0.5, 1, 2]
+exact_max_stops: 8
+timing_repetitions: 3
+synthetic:
+  stops: [3, 4, 5, 6, 7, 8, 12, 16]
+  instances: 20
+  scenarios: 100
+output: results/outputs/optimization_synthetic

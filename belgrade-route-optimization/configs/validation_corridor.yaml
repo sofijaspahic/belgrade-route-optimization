@@ -1,0 +1,26 @@
+# Validation 2: bidirectional corridor (like Knez Mihailova): walking speed vs. density,
+# our ORCA vs RVO2, same initial positions.
+name: validation_corridor
+scenario: corridor
+
+crowd:
+  dt: 0.1
+  neighbor_dist: 3.0
+  max_neighbors: 10
+  time_horizon: 2.0
+  time_horizon_obst: 1.0
+
+corridor:
+  length: 60.0
+  width: 8.0
+  opposite_share: 0.5        # share of agents walking the other way
+  agent_radius: 0.25
+  speed_mean: 1.25
+  speed_sd: 0.20
+  warmup_s: 20
+  measure_s: 40
+  seed: 1
+  densities: [0.25, 0.5, 0.75, 1.0, 1.25, 1.5, 2.0]
+
+output:
+  dir: results/outputs/validation

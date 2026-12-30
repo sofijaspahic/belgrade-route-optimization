@@ -1,0 +1,59 @@
+{
+  "version": 3,
+  "cmakeMinimumRequired": {
+    "major": 3,
+    "minor": 21,
+    "patch": 0
+  },
+  "configurePresets": [
+    {
+      "name": "windows-debug",
+      "displayName": "Windows Debug (bez raylib preuzimanja)",
+      "generator": "Ninja",
+      "binaryDir": "$env{USERPROFILE}/AppData/Local/SmartBelgradeBuild/${sourceDirName}/${presetName}",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Debug",
+        "CMAKE_TRY_COMPILE_CONFIGURATION": "Release",
+        "WITH_VIEWER": "OFF",
+        "WITH_RVO2": "ON",
+        "CMAKE_CXX_FLAGS_DEBUG": "/Z7 /Od /RTC1",
+        "CMAKE_C_FLAGS_DEBUG": "/Z7 /Od /RTC1"
+      }
+    },
+    {
+      "name": "windows-release",
+      "displayName": "Windows Release (bez raylib preuzimanja)",
+      "inherits": "windows-debug",
+      "binaryDir": "$env{USERPROFILE}/AppData/Local/SmartBelgradeBuild/${sourceDirName}/${presetName}",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release"
+      }
+    }
+  ],
+  "buildPresets": [
+    {
+      "name": "windows-debug",
+      "configurePreset": "windows-debug"
+    },
+    {
+      "name": "windows-release",
+      "configurePreset": "windows-release"
+    }
+  ],
+  "testPresets": [
+    {
+      "name": "windows-debug",
+      "configurePreset": "windows-debug",
+      "output": {
+        "outputOnFailure": true
+      }
+    },
+    {
+      "name": "windows-release",
+      "configurePreset": "windows-release",
+      "output": {
+        "outputOnFailure": true
+      }
+    }
+  ]
+}

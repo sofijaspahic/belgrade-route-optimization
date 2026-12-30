@@ -1,0 +1,68 @@
+# Ninin glavni ogled: ista tura kao ogled_ture.yaml, sa eksplicitno zadatim raspodelama.
+# Sve raspodele su sinteticke pretpostavke. Obrazlozenje je u docs/MONTE_CARLO.md.
+# Pokretanje: run_monte_carlo configs/hpc/brza_provera.yaml --root . --threads <broj fizickih jezgara>
+name: brza_provera
+data:
+  belgrade: data/belgrade
+  attractions: data/belgrade/attractions_tourist.csv
+simulation:
+  # Najsporiji turista na pocetnom redosledu (oko 9,5 km) mora da stigne do kraja
+  duration_seconds: 7200
+  time_step_seconds: 0.5
+  # Prvi seed simulatora. Scenario i koristi seed + i.
+  seed: 1001
+population:
+  mode: dynamic
+  # Brojevi automobila, bicikala i pesaka ovde sluze samo da ukljuce taj nacin kretanja.
+  # Stvarni broj dolazaka je Poasonov i odredjuju ga stope.
+  cars: 360
+  bicycles: 90
+  pedestrians: 2050
+  tourists: 6
+  speed_mps:
+    tourists: {mean: 1.15, stddev: 0.092, min: 0.6, max: 1.8}
+  # Osnovne stope za nivo potraznje "normal"
+  arrival_rates_per_minute: {cars: 0.3, bicycles: 0.15, pedestrians: 2.5, tourists: 2}
+tourist_itinerary:
+  start: Republic Square
+  attractions: [Skadarlija, Tašmajdan, Nikola Tesla Museum]
+  end: Slavija
+  mode: walking
+  preference: shortest_distance
+  order: predefined
+  visit_duration_seconds: 60
+belgrade:
+  center_lat: 44.8082337
+  center_lon: 20.4638175
+  center_radius_m: 2000
+  route_templates_per_mode: 24
+metrics:
+  snapshot_interval_seconds: 120
+monte_carlo:
+  input_seed: 12345
+  scenarios: 6
+  evaluation_input_seed: 54321
+  evaluation_seed: 2001
+  evaluation_scenarios: 2
+  threads: [1, 2, 4]
+  repetitions: 1
+  # true upisuje congestion_snapshots.csv za svaki scenario
+  save_snapshots: false
+  lambda: 1
+  deadline_s: 3000
+  distributions:
+    demand_levels:
+      low: {probability: 0.25, multiplier: 0.65}
+      normal: {probability: 0.50, multiplier: 1.0}
+      high: {probability: 0.25, multiplier: 1.6}
+    # Lognormalni faktori sa ocekivanjem 1, odseceni na [min, max]
+    pedestrian_intensity: {cv: 0.20, min: 0.5, max: 2.0}
+    vehicle_intensity: {cv: 0.15, min: 0.5, max: 2.0}
+    walking_speed: {cv: 0.05, min: 0.85, max: 1.15}
+    vehicle_speed: {cv: 0.05, min: 0.85, max: 1.15}
+    visit_duration: {cv: 0.30, min: 0.5, max: 2.0}
+# Polja za optimize_route
+scenario: configs/hpc/brza_provera.yaml
+matrices: results/outputs/brza_provera/train/matrices
+output: results/outputs/brza_provera
+lambdas: [0, 0.5, 1, 2]

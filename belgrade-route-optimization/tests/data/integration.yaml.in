@@ -1,0 +1,41 @@
+name: integration
+data:
+  belgrade: tests/data/sim_network
+  attractions: tests/data/integration_places.csv
+simulation:
+  duration_seconds: 7000
+  time_step_seconds: 0.5
+  seed: 1001
+population:
+  mode: dynamic
+  cars: 0
+  bicycles: 0
+  pedestrians: 0
+  tourists: 2
+  arrival_rates_per_minute: {cars: 0, bicycles: 0, pedestrians: 0, tourists: 2}
+tourist_itinerary:
+  start: Corner A
+  attractions: [Corner C, Corner B]
+  end: Corner D
+  mode: walking
+  preference: shortest_distance
+  order: predefined
+  visit_duration_seconds: 30
+belgrade:
+  route_templates_per_mode: 6
+metrics:
+  snapshot_interval_seconds: 120
+monte_carlo:
+  criterion: cvar95
+  lambda: 1
+  deadline_s: 3200
+  scenarios: 2
+  threads: [1, 2]
+  evaluation_scenarios: 2
+  evaluation_seed: 2001
+  input_seed: 12345
+  evaluation_input_seed: 54321
+scenario: @CONFIG@
+output: @OUT@
+matrices: @OUT@/train/matrices
+lambdas: [1]

@@ -1,0 +1,45 @@
+# Snimak za dashboard (dashboard/). Niska potraznja, izabrana ruta.
+# Populacija, korak i tura kao u kampanji Task 4 (tour5). Sinteticka potraznja. Ne ulazi u merenja.
+name: dashboard_low
+data:
+  belgrade: data/belgrade
+  attractions: data/belgrade/attractions_tourist.csv
+simulation:
+  duration_seconds: 12000
+  time_step_seconds: 0.5
+  seed: 20261229
+population:
+  mode: dynamic
+  traffic_demand: low
+  cars: 200
+  bicycles: 60
+  pedestrians: 1200
+  tourists: 6
+  speed_mps:
+    tourists: {mean: 1.15, stddev: 0.092, min: 0.6, max: 1.8}
+  arrival_rates_per_minute: {cars: 0.45, bicycles: 0.12, pedestrians: 2.5, tourists: 2}
+tourist_itinerary:
+  start: Republic Square
+  attractions: [Kalemegdan, Skadarlija, Tašmajdan, Nikola Tesla Museum, Saint Sava Temple]
+  end: Slavija
+  mode: walking
+  preference: shortest_distance
+  order: predefined
+  visit_duration_seconds: 60
+  congestion_metrics: ""
+metrics:
+  snapshot_interval_seconds: 120
+belgrade:
+  center_lat: 44.8082337
+  center_lon: 20.4638175
+  center_radius_m: 2000
+  route_templates_per_mode: 24
+  csv_stride: 10
+  closed_edges: []
+output:
+  replay: results/outputs/dashboard_low/trace_20261229.csv
+  trajectories: results/outputs/dashboard_low/trajectories.csv
+  edge_metrics: results/outputs/dashboard_low/edge_metrics.csv
+  population_metrics: results/outputs/dashboard_low/population_metrics.csv
+  tourist_metrics: results/outputs/dashboard_low/tourist_metrics.csv
+  congestion_snapshots: results/outputs/dashboard_low/congestion_snapshots.csv

@@ -1,0 +1,15 @@
+# Redosled obilaska na dužoj turi, gde bazni redosled prati popularnost (potrebna je mapa u data/belgrade).
+# Pokretanje: python tools/optimization_campaign.py configs/hpc/optimization_popularity.yaml
+# Početak, kraj, međulokacije i bazni redosled čitaju se iz `scenario`.
+name: optimization_popularity
+scenario: configs/hpc/popularity_train.yaml
+# Svaki trening seed daje jednu matricu vremena, tj. jedan Monte Karlo scenario.
+train_seeds: [1001, 1002, 1003, 1004, 1005, 1006, 1007, 1008, 1009, 1010]
+# Evaluacioni seedovi ne smeju da se pojave u treningu.
+eval_seeds: [2001, 2002, 2003, 2004, 2005]
+lambdas: [0, 0.5, 1, 2]
+exact_max_stops: 9
+timing_repetitions: 5
+time_column: estimated_s
+matrices: results/outputs/optimization_popularity/matrices
+output: results/outputs/optimization_popularity

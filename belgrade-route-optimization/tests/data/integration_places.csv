@@ -1,0 +1,5 @@
+id,name,lat,lon,visit_seconds
+a,Corner A,44.8000,20.4500,0
+b,Corner B,44.8000,20.4620,0
+c,Corner C,44.8120,20.4620,0
+d,Corner D,44.8120,20.4500,0

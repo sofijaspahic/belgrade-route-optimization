@@ -1,0 +1,63 @@
+# Glavni ogled. Pocetni redosled prati popularnost znamenitosti (popularity_train.yaml).
+# Sinteticka potraznja; ulazi generatora i seedovi simulatora su nezavisni.
+name: studija
+data:
+  belgrade: data/belgrade
+  attractions: data/belgrade/attractions_tourist.csv
+simulation:
+  duration_seconds: 10800
+  time_step_seconds: 0.5
+  seed: 1001
+population:
+  mode: dynamic
+  cars: 96
+  bicycles: 24
+  pedestrians: 480
+  tourists: 6
+  speed_mps:
+    tourists: {mean: 1.15, stddev: 0.092, min: 0.6, max: 1.8}
+  arrival_rates_per_minute: {cars: 0.45, bicycles: 0.12, pedestrians: 2.5, tourists: 2}
+tourist_itinerary:
+  start: Republic Square
+  attractions: [Kalemegdan, Nikola Tesla Museum, Skadarlija, Tašmajdan, Slavija]
+  end: Saint Sava Temple
+  mode: walking
+  preference: shortest_distance
+  order: predefined
+  visit_duration_seconds: 60
+belgrade:
+  center_lat: 44.8082337
+  center_lon: 20.4638175
+  center_radius_m: 2000
+  route_templates_per_mode: 24
+metrics:
+  snapshot_interval_seconds: 120
+study:
+  threads: 8
+  train_count: 2
+  evaluation_count: 2
+  train_seed: 1001
+  evaluation_seed: 2001
+  lambda: 1
+  factors: [0.65, 1, 1.6]
+  test_templates: 96
+  mc_repetitions: 2
+  mc_size: 20
+  mc_input_seed: 90120
+  mc_sim_seed: 40001
+  tours:
+    long:
+      start: Republic Square
+      stops: [Kalemegdan, Nikola Tesla Museum, Skadarlija, Tašmajdan, Slavija]
+      end: Saint Sava Temple
+      deadline_s: 6000
+    close:
+      start: Nikola Tesla Museum
+      stops: [Tašmajdan, Republic Square, Kalemegdan]
+      end: Skadarlija
+      deadline_s: 4500
+    short:
+      start: Republic Square
+      stops: [Skadarlija, Tašmajdan, Nikola Tesla Museum]
+      end: Slavija
+      deadline_s: 3000

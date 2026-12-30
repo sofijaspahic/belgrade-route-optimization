@@ -1,0 +1,67 @@
+name: central_eval_aware
+# HPC reference protocol (see docs/HPC_SPREMNOST.md):
+#   1. central_train      seed 1001: produces congestion costs
+#   2. central_eval_*     seed 2001: evaluates routes on an unseen day
+data:
+  belgrade: data/belgrade
+  attractions: data/belgrade/attractions_tourist.csv
+simulation:
+  duration_seconds: 6600
+  time_step_seconds: 0.25
+  seed: 2001
+population:
+  mode: dynamic
+  traffic_demand: custom
+  demand_multiplier: 1.0
+  cars: 600
+  bicycles: 150
+  pedestrians: 9000
+  tourists: 60
+  # background pedestrians enter at ~2/s, tourists over the first 10 minutes
+  arrival_rates_per_minute: {cars: 7.5, bicycles: 1.9, pedestrians: 112.5, tourists: 6}
+tourist_itinerary:
+  start: Republic Square
+  attractions: [Skadarlija, Tašmajdan, Nikola Tesla Museum, Slavija]
+  end: Saint Sava Temple
+  mode: walking
+  preference: congestion_aware_time
+  order: predefined
+  visit_duration_seconds: 60
+  congestion_metrics: "results/outputs/hpc/central_train/congestion_snapshots.csv"
+  congestion_input_policy: historical
+pedestrian_flow:
+  enabled: true
+  model: weidmann
+  gamma: 1.913
+  jam_density_per_m2: 5.4
+  minimum_speed_factor: 0.05
+  minimum_area_length_m: 5
+  default_width_m: 3.0
+  # Knez Mihailova and similar pedestrian zones are wider than the default 8 m
+  width_m: {pedestrian: 10.0}
+metrics:
+  snapshot_interval_seconds: 60
+traffic_lights:
+  north_south_green_seconds: 25
+  clearance_after_ns_seconds: 3
+  east_west_green_seconds: 25
+  clearance_after_ew_seconds: 3
+  pedestrian_green_seconds: 13
+  final_clearance_seconds: 6
+  stagger_by_node: true
+belgrade:
+  route_templates_per_mode: 400
+  csv_stride: 8
+  center_lat: 44.8082337
+  center_lon: 20.4638175
+  center_radius_m: 2000
+  pedestrians_ignore_oneway: true
+  background_routes_in_main_component: true
+  closed_edges: []
+output:
+  trajectories: results/outputs/hpc/central_eval_aware/trajectories.csv
+  edge_metrics: results/outputs/hpc/central_eval_aware/edge_metrics.csv
+  population_metrics: results/outputs/hpc/central_eval_aware/population_metrics.csv
+  tourist_metrics: results/outputs/hpc/central_eval_aware/tourist_metrics.csv
+  congestion_snapshots: results/outputs/hpc/central_eval_aware/congestion_snapshots.csv
+  run_summary: results/outputs/hpc/central_eval_aware/run_summary.json
